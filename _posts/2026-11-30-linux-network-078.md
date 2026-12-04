@@ -201,4 +201,4 @@ options {
    * 외부 인터넷 사용자에게 우리 회사의 도메인(`example.com`) IP를 알려주는 공개 권한 DNS 서버에서는 반드시 `recursion no;`로 설정해야 합니다. 권한 DNS와 내부 직원용 캐싱 DNS를 한 서버에 섞어 쓰면 캐시 포이즈닝 및 DDoS 취약점에 노출됩니다.
 
 3. **Zone 파일 수정 후 시리얼 번호(Serial Number) 증가 필수**:
-   * Master DNS의 존 파일을 수정한 뒤 SOA 레코드의 시리얼 번호(예: `2026113001` $\rightarrow$ `2026113002`)를 올리지 않고 `rndc reload`를 실행하면, Slave(Secondary) DNS 서버들이 변경 사항을 전혀 가져가지 않아 Master와 Slave 간 불일치 장애가 발생합니다.
+   * Master DNS의 존 파일을 수정한 뒤 SOA 레코드의 시리얼 번호(예: `2026113001` → `2026113002`)를 올리지 않고 `rndc reload`를 실행하면, Slave(Secondary) DNS 서버들이 변경 사항을 전혀 가져가지 않아 Master와 Slave 간 불일치 장애가 발생합니다.

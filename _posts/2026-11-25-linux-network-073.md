@@ -123,7 +123,7 @@ echo "=========================================="
 
 ### 1. 상태 기반 방화벽(Stateful Firewall)이 비대칭 패킷을 버리는 원리
 
-현대 방화벽(FortiGate, Palo Alto, Cisco ASA, Linux iptables/nftables)은 패킷의 출발지/목적지 IP만 보는 것이 아니라 **TCP 3-Way Handshake(`SYN` $\rightarrow$ `SYN-ACK` $\rightarrow$ `ACK`)의 상태 전이와 시퀀스 번호를 메모리 세션 테이블에 추적**합니다.
+현대 방화벽(FortiGate, Palo Alto, Cisco ASA, Linux iptables/nftables)은 패킷의 출발지/목적지 IP만 보는 것이 아니라 **TCP 3-Way Handshake(`SYN` → `SYN-ACK` → `ACK`)의 상태 전이와 시퀀스 번호를 메모리 세션 테이블에 추적**합니다.
 
 ```
 [정상 대칭 경로]

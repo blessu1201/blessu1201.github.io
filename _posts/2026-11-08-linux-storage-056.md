@@ -146,7 +146,7 @@ Linux Device Mapper Multipath(`dm-multipath`)는 서버와 스토리지 사이�
 
 * `no_path_retry <number>`:
   * 경로 점검 주기(`polling_interval`, 보통 5초)마다 재시도 횟수를 차감합니다.
-  * 예: `no_path_retry 12` $\rightarrow$ $12 \times 5\text{초} = 60\text{초}$ 동안만 큐잉을 유지하고, 60초 후에도 경로가 없으면 에러를 리턴하여 프로세스 행을 차단합니다.
+  * 예: `no_path_retry 12` → $12 \times 5\text{초} = 60\text{초}$ 동안만 큐잉을 유지하고, 60초 후에도 경로가 없으면 에러를 리턴하여 프로세스 행을 차단합니다.
 * `no_path_retry fail`:
   * 경로가 0개가 되는 즉시 에러를 리턴합니다 (HA 클러스터 환경 권장).
 

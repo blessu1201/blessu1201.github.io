@@ -48,7 +48,7 @@ $ sudo multipathd resize map mpatha
 
 ## 스크립트
 
-SAN 볼륨 또는 가상 디스크 증설 이후 **1) SCSI 버스 재스캔 $\rightarrow$ 2) 멀티패스 맵 리사이즈 $\rightarrow$ 3) GPT 백업 헤더 복구 및 파티션 확장(`growpart`) $\rightarrow$ 4) LVM 물리 볼륨(`pvresize`) 및 논리 볼륨(`lvextend`) 확장 $\rightarrow$ 5) XFS/Ext4 파일시스템 온라인 확장**의 5단계 파이프라인을 무중단으로 일괄 수행하는 자동화 쉘 스크립트입니다.
+SAN 볼륨 또는 가상 디스크 증설 이후 **1) SCSI 버스 재스캔 → 2) 멀티패스 맵 리사이즈 → 3) GPT 백업 헤더 복구 및 파티션 확장(`growpart`) → 4) LVM 물리 볼륨(`pvresize`) 및 논리 볼륨(`lvextend`) 확장 → 5) XFS/Ext4 파일시스템 온라인 확장**의 5단계 파이프라인을 무중단으로 일괄 수행하는 자동화 쉘 스크립트입니다.
 
 ```bash
 #!/bin/bash

@@ -185,7 +185,7 @@ sudo nmcli connection up bond0
    * 스위치 포트가 `Passive` 모드이고 서버도 `Passive` 모드이면 양쪽 다 상대방이 먼저 LACPDU를 보내기만 기다리다가 링크가 성립하지 않습니다. 서버와 스위치 모두 **`Active` 모드**로 설정해야 즉시 협상이 개시됩니다.
 
 2. **스위치 스패닝 트리(STP) PortFast(Edge Port) 활성화 필수**:
-   * 스위치 포트에 `spanning-tree portfast`가 꺼져 있으면, 서버 재부팅이나 본딩 페일오버 시 스위치가 STP 상태 전이(Listening $\rightarrow$ Learning $\rightarrow$ Forwarding)를 거치느라 **약 30~50초 동안 해당 포트의 모든 트래픽을 차단**합니다. 이 시간 동안 DHCP 실패, 클러스터 펜싱, 스토리지 타임아웃이 발생하므로 서버 연결 포트는 반드시 Edge/PortFast로 지정해야 합니다.
+   * 스위치 포트에 `spanning-tree portfast`가 꺼져 있으면, 서버 재부팅이나 본딩 페일오버 시 스위치가 STP 상태 전이(Listening → Learning → Forwarding)를 거치느라 **약 30~50초 동안 해당 포트의 모든 트래픽을 차단**합니다. 이 시간 동안 DHCP 실패, 클러스터 펜싱, 스토리지 타임아웃이 발생하므로 서버 연결 포트는 반드시 Edge/PortFast로 지정해야 합니다.
 
 3. **본딩 인터페이스에 직접 IP를 할당하고 슬레이브 NIC에는 IP 제거**:
    * 슬레이브 포트(`eth0`, `eth1`)에 개별 IP가 남아 있으면 라우팅 충돌 및 ARP 응답 혼선이 발생하므로 슬레이브는 반드시 `ipv4.method disabled` 상태로 두어야 합니다.
